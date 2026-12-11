@@ -7,5 +7,5 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(Toledo
 	src/main.cpp
-	src/tokenizer/tokenizer.cpp
+	src/lexer.cpp
 )
