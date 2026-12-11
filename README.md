@@ -84,7 +84,7 @@ La sintaxis, la arquitectura y las características del lenguaje están sujetas 
 
 ## Licencia
 
-GPLv3
+GNU General Public License v3.0
 
 ## Propósito
 
