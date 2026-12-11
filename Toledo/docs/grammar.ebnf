@@ -1,0 +1,98 @@
+(* Caracteres *)
+
+letra = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "ñ" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" ; 
+acentuada = "á" | "é" | "í" | "ó" | "ú" | "ü" ;
+digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+espacio = " " ;
+tabulacion = ? U+0009 ? ;
+salto_linea = ? U+000A ? ;
+retorno_carro = ? U+000D ? ;
+espacio_blanco = espacio | tabulacion | salto_linea | retorno_carro ;
+
+(* El analizador lexico ignora los espacios en blanco entre tokens, excepto dentro de los literales de tipo frase. *)
+
+(* Tókens *)
+
+nombre = (letra | acentuada), (letra | acentuada | digito | "_"), { letra | acentuada | digito | "_" } ;
+identificador = nombre - palabra_reservada ;
+entero = digito, { digito } ;
+decimal = entero, ".", entero ;
+numero = entero | decimal ;
+booleano = "verdadero" | "falso" | "v" | "f" ;
+frase = '"', { caracter }, '"' ;
+caracter = ? cualquier caracter Unicode excepto comillas dobles y saltos de linea ? ;
+suma = "+" | "más" ;
+resta = "-" | "menos" ;
+multiplicacion = "*" | "por" ;
+division = "/" | "entre" ;
+residuo = "//" | "residuo" ;
+potencia = "^" | "elevado"; (* Elevar un numero a una potencia concreta *)
+
+(* Delimitadores *)
+
+parentesis_abierto = "(" ;
+parentesis_cerrado = ")" ;
+llave_abierta = "{" ;
+llave_cerrada = "}" ;
+fin_sentencia = ";" ;
+coma = "," ;
+
+(* Asignación y comparación *)
+
+asignacion = "=" | "es" ;
+igualdad = "==" | ("es", "igual", "a") ;
+desigualdad = "!=" | ("no", "es" ,"igual" ,"a") ;
+mayor = ">" | ("es" ,"mayor" ,"que") ;
+menor = "<" | ("es" ,"menor" ,"que") ;
+mayor_igual = ">=" | ("es", "mayor", "o" ,"igual" ,"que") ;
+menor_igual = "<=" | ("es", "menor", "o","igual" ,"que") ;
+
+(* Operadores lógicos *)
+
+conjuncion = "y" ;
+disyuncion = "o" ;
+negacion = "no" ;
+
+(* Palabras reservadas *)
+
+tipo = "entero" | "decimal" | "booleano" | "frase" ;
+condicional = "si" | "sino" | "entonces" ;
+bucle = "mientras" | "para" ;
+funciones = "func" | "devolver" ;
+operadores = "más" | "menos" | "por" | "entre" | "residuo" | "elevado" | "es" | "igual" | "mayor" | "menor" | "que" | "a" | "y" | "o" | "no" ;
+palabra_reservada = tipo
+                  | condicional
+                  | bucle
+                  | funciones
+                  | operadores
+                  | booleano ;
+
+(* Expresiones y precedencia de operadores *)
+
+primario = numero
+         | identificador
+         | booleano
+         | frase
+         | parentesis_abierto, expresion,
+           parentesis_cerrado ;
+exponencial = primario, [ potencia, unario ] ; 
+unario = resta, unario | exponencial ;
+termino = unario, { (multiplicacion | division | residuo), unario } ;
+aritmetica = termino, { (suma | resta), termino } ;
+comparacion = aritmetica, [ (mayor | menor | mayor_igual | menor_igual), aritmetica ] ;
+equivalencia = comparacion, [ (igualdad | desigualdad), comparacion ] ;
+negacion_logica = negacion, negacion_logica | equivalencia ;
+conjuncion_logica = negacion_logica, { conjuncion, negacion_logica } ;
+disyuncion_logica = conjuncion_logica, { disyuncion, conjuncion_logica } ;
+expresion = disyuncion_logica ;
+
+
+(* Declaraciones de variables *)
+
+declaracion = tipo, identificador, [ asignacion, expresion ], fin_sentencia ;
+reasignacion = identificador, asignacion, expresion, fin_sentencia ;
+
+(* Sentencias *)
+
+sentencia = declaracion | reasignacion ;
+programa = { sentencia } ;
