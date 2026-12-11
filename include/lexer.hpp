@@ -1,0 +1,73 @@
+#ifndef LEXER_HPP
+#define LEXER_HPP
+
+enum class TipoToken
+{
+  IDENTIFICADOR,
+  TIPO_ENTERO,
+  TIPO_DECIMAL,
+  TIPO_BOOLEANO,
+  TIPO_FRASE,
+
+  LITERAL_ENTERO,
+  LITERAL_DECIMAL,
+  LITERAL_BOOLEANO,
+  LITERAL_FRASE,
+
+  CARACTER,
+  SUMA,
+  RESTA,
+  MULTIPLICACION,
+  DIVISION,
+  RESIDUO,
+  POTENCIA,
+  PARENTESIS_ABIERTO,
+  PARENTESIS_CERRADO,
+  LLAVE_ABIERTA,
+  LLAVE_CERRADA,
+  FIN_SENTENCIA,
+  COMA,
+  ASIGNACION,
+  IGUALDAD,
+  DESIGUALDAD,
+  MAYOR,
+  MENOR,
+  MAYOR_IGUAL,
+  MENOR_IGUAL,
+  CONJUNCION,
+  DISYUNCION,
+  NEGACION,
+  FINAL_ARCHIVO,
+
+  // Palabras reservadas
+  VERDADERO,
+  FALSO,
+  ENTERO,
+  DECIMAL,
+  BOOLEANO,
+  FRASE,
+  SI,
+  SINO,
+  ENTONCES,
+  MIENTRAS,
+  PARA,
+  FUNC,
+  DEVOLVER,
+  ES,
+  IGUAL,
+  MAYOR,
+  MENOR,
+  QUE,
+  A
+};
+
+struct Token
+{
+  TipoToken tipo;
+  std::string lexema;
+  int linea;
+  int columna;
+};
+
+
+#endif // LEXER_HPP
