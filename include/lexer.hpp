@@ -1,6 +1,9 @@
 #ifndef LEXER_HPP
 #define LEXER_HPP
 
+#include <string>
+#include <vector>
+
 enum class TipoToken
 {
   IDENTIFICADOR,
@@ -30,8 +33,6 @@ enum class TipoToken
   ASIGNACION,
   IGUALDAD,
   DESIGUALDAD,
-  MAYOR,
-  MENOR,
   MAYOR_IGUAL,
   MENOR_IGUAL,
   CONJUNCION,
@@ -69,5 +70,11 @@ struct Token
   int columna;
 };
 
+std::string leer_numero(const std::string& codigo, std::size_t& posicion);
+//std::string leer_palabra();
+//std::string leer_frase();
+//std::string leer_operador();
+
+std::vector<Token> tokenizador(const std::string& codigo);
 
 #endif // LEXER_HPP
